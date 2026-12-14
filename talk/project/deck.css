@@ -201,3 +201,5 @@ h1,h2,h3{font-family:'Geist',Arial,sans-serif;margin:0}
 .qr img{border:2px solid var(--ink);display:block}
 .qr-link{font-family:'Geist Mono','Courier New',monospace;font-size:28px;text-align:center;margin:0;line-height:1.35}
 .qr-by{font-size:24px;color:var(--gray);margin:0}
+/* cover accent */
+.fancy{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:1.18em;letter-spacing:-1px;line-height:.9}

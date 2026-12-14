@@ -5,7 +5,7 @@ python3 tools/gen_brain.py >/dev/null
 ORDER=$(python3 -c "import json;print(' '.join(json.load(open('project/deck.json'))['order']))")
 {
 echo '<!doctype html><html><head><meta charset="utf-8"><title>How to build an agentic GTM system</title>'
-echo '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap">'
+echo '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">'
 cat <<'CSS'
 <style>
 *{margin:0}
