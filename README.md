@@ -1,6 +1,7 @@
 # Second Brain template
 
-A ready-to-fill knowledge base for your startup, built to be read by AI agents.
+A ready-to-fill knowledge base for your whole startup, built to be read by AI agents.
+Start with what you want to automate: prospecting, customer care, ops, hiring… GTM comes pre-structured as an example.
 Folders and plain text files: no tool to install, no lock-in.
 
 > From the talk **“How to build an agentic GTM system”**, ESSEC Hackathon, December 2026.
@@ -11,7 +12,7 @@ Folders and plain text files: no tool to install, no lock-in.
 AGENTS.md            ← instructions your agent follows to build and use the brain
 index.md             ← the map: what lives where, and when to read it
 company/             ← who you are
-gtm/                 ← how you sell
+gtm/                 ← how you sell (pre-structured, the model for any domain)
   index.md
   value-proposition.md
   market/            ← the competition
@@ -20,6 +21,7 @@ gtm/                 ← how you sell
   messaging/         ← what you say
   playbooks/         ← how, per channel
   campaigns/         ← what you tried, and what you learned
+<your-domain>/       ← customer-care/, ops/, hiring/… created with your agent
 examples/invoicly/   ← a fully filled example
 ```
 
@@ -32,7 +34,8 @@ examples/invoicly/   ← a fully filled example
    claude
    ```
 3. Say: **“Read AGENTS.md and help me build my Second Brain.”**
-   The agent interviews you, fills the files, and asks when it doesn't know.
+   Its first question: **“What do you want to automate?”**
+   Then it interviews you, fills the files, tells you which tools to plug in, and asks when it doesn't know.
 
 ## Then plug in tools
 

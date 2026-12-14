@@ -7,4 +7,6 @@ The shared memory of <Your company>. **Read this file first**, then open only wh
   - `product.md` — what the product does, features, pricing
 - **gtm/** — how we sell. *Read `gtm/index.md` before any sales or marketing task.*
 
+Add one line per new domain (customer-care/, ops/, hiring/…): what it covers, and when to read it.
+
 Instructions for agents: see `AGENTS.md`.
