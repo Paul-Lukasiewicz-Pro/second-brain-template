@@ -1,7 +1,17 @@
 <section id="agents" data-transition="fade">
 <div class="split">
 <div class="split-left" style="position:relative">
-<p class="ask-l fragment out" data-fragment-index="1">How does an<br>AI agent<br>work?</p>
+<div class="logl fragment out" data-fragment-index="1" aria-label="An agent log waiting for propositions from the audience">
+<p class="logl-h">agent <span class="pulse">●</span></p>
+<p class="ll" style="--n:0"><span class="lk listen">listen</span><span class="lv">the room</span></p>
+<p class="ll" style="--n:1"><span class="lk wait">wait</span><span class="lv">waiting for a proposition…</span></p>
+<p class="ll" style="--n:2"><span class="lk in">in</span><span class="lv">“a chatbot”</span></p>
+<p class="ll" style="--n:3"><span class="lk no">no</span><span class="lv">dumb proposition</span></p>
+<p class="ll" style="--n:4"><span class="lk wait">wait</span><span class="lv">waiting for a proposition…</span></p>
+<p class="ll" style="--n:5"><span class="lk in">in</span><span class="lv">“an automation”</span></p>
+<p class="ll" style="--n:6"><span class="lk no">no</span><span class="lv">close, but no</span></p>
+<p class="ll" style="--n:7"><span class="lk wait">wait</span><span class="lv">waiting for a proposition…</span></p>
+</div>
 <div>
 <p class="eyebrow">/01 — Foundations</p>
 <h2 class="title rise">AI Agents</h2>
@@ -14,20 +24,7 @@
 <p class="statement fragment" data-fragment-index="4" style="--d:2300ms">Improve the context,<br><span class="gray">improve the agent.</span></p>
 </div>
 <div class="ring">
-<div class="log fragment out" data-fragment-index="1" aria-label="An agent at work: it reads files, calls tools, and waits for validation">
-<div class="log-h"><span class="log-dots"><i></i><i></i><i></i></span><span>agent · running</span></div>
-<div class="log-b">
-<p class="ll" style="--n:0"><span class="lt">09:00:01</span><span class="lk read">read</span><span class="lv">gtm/index.md</span></p>
-<p class="ll" style="--n:1"><span class="lt">09:00:02</span><span class="lk read">read</span><span class="lv">gtm/icp/agencies.md</span></p>
-<p class="ll" style="--n:2"><span class="lt">09:00:04</span><span class="lk call">call</span><span class="lv">lemleads_search</span><span class=lx>agencies · 5–20 people</span></p>
-<p class="ll" style="--n:3"><span class="lt">09:00:07</span><span class="lk ok">ok</span><span class="lv">142 leads found</span></p>
-<p class="ll" style="--n:4"><span class="lt">09:00:08</span><span class="lk read">read</span><span class="lv">messaging/objections.md</span></p>
-<p class="ll" style="--n:5"><span class="lt">09:00:10</span><span class="lk think">think</span><span class="lv">lead with unpaid invoices</span></p>
-<p class="ll" style="--n:6"><span class="lt">09:00:12</span><span class="lk call">call</span><span class="lv">create_campaign_with_sequence</span><span class=lx>3 steps</span></p>
-<p class="ll" style="--n:7"><span class="lt">09:00:13</span><span class="lk wait">wait</span><span class="lv">your validation</span></p>
-<p class="ll cur" style="--n:8"><span class="lt">&nbsp;</span><span class="caret"></span></p>
-</div>
-</div>
+<p class="ask fragment out" data-fragment-index="1" style="top:230px">How does an<br><span style="white-space:nowrap">AI agent work<span class="qd"><span class="d1">.</span><span class="d2">.</span><span class="d3">.</span><span class="qm">?</span></span></span></p>
 <!-- center 450,380 r300 · LLM 320,20,260,96 · Tools 580,482,260,96 · Context 60,482,260,96 -->
 <svg class="fragment loop" data-fragment-index="4" aria-label="A loop drawn from the LLM: it acts through tools, observes results into its context, reads the context, and decides again." style="position:absolute;left:0;top:0" width="900" height="760" viewBox="0 0 900 760">
 <circle cx="450" cy="380" r="300" fill="none" stroke="#DEDEDA" stroke-width="2"/>
@@ -47,5 +44,5 @@
 <p class="ring-center fragment" data-fragment-index="4" style="--d:2100ms">loop<br>until goal</p>
 </div>
 </div>
-<aside>Opening: let the log run a few seconds. That’s an agent at work: it reads files, calls tools, and waits for validation. How does it work? 4 clics. 1 : le LLM, le cerveau qui pense et décide. 2 : les Tools, ce que l’agent peut faire. 3 : le Context, ce que l’agent sait. 4 : la boucle. À chaque tour, le modèle lit le contexte, décide quoi faire et quels tools appeler, les appelle, lit les résultats, et reboucle jusqu’à l’objectif. Pour améliorer un agent : un meilleur modèle ou de meilleurs tools demandent d’être technique ; un meilleur contexte, tout le monde peut le faire. Phrase clé : if you want to leverage the power of an AI agent, you must improve the context it’s working with.</aside>
+<aside>Opening: ask the room what an AI agent is, and let the log play along: a chatbot? dumb proposition. An automation? close, but no. 4 clics. 1 : le LLM, le cerveau qui pense et décide. 2 : les Tools, ce que l’agent peut faire. 3 : le Context, ce que l’agent sait. 4 : la boucle. À chaque tour, le modèle lit le contexte, décide quoi faire et quels tools appeler, les appelle, lit les résultats, et reboucle jusqu’à l’objectif. Pour améliorer un agent : un meilleur modèle ou de meilleurs tools demandent d’être technique ; un meilleur contexte, tout le monde peut le faire. Phrase clé : if you want to leverage the power of an AI agent, you must improve the context it’s working with.</aside>
 </section>

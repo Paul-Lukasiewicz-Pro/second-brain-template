@@ -205,16 +205,29 @@ h1,h2,h3{font-family:'Geist',Arial,sans-serif;margin:0}
 .fancy{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:1.18em;letter-spacing:-1px;line-height:.9}
 .defs.nob{border-bottom:none}.defs.nob .def:last-child{border-bottom:1px solid var(--line)}
 /* agents: opening state */
-.ask-l{position:absolute;left:0;top:300px;margin:0;font-size:96px;font-weight:400;letter-spacing:-3.5px;line-height:1.05;color:var(--ink)}
-.log{position:absolute;left:0;top:100px;width:900px;height:560px;box-sizing:border-box;background:var(--ink);color:var(--white);font-family:'Geist Mono','Courier New',monospace;display:flex;flex-direction:column}
-.log-h{display:flex;align-items:center;gap:20px;padding:20px 28px;border-bottom:1px solid #3A3A40;font-size:24px;color:#A3A3AA}
-.log-dots{display:flex;gap:8px}.log-dots i{width:12px;height:12px;border-radius:50%;background:#3A3A40;display:block}
-.log-b{padding:28px;display:flex;flex-direction:column;gap:18px}
-.ll{margin:0;font-size:26px;display:flex;gap:24px;white-space:nowrap;opacity:0;animation:logline 14s infinite;animation-delay:calc(var(--n) * 1.1s + .4s)}
-.lt{color:#76767E}
-.lk{width:72px;color:#A3A3AA}
-.lk.call{color:#FCFCFB}.lk.ok{color:#9FD6A8}.lk.wait{color:#E8C27A}
-.lx{color:#76767E}
-.caret{width:14px;height:28px;background:#FCFCFB;display:block;animation:blink 1s steps(2) infinite}
-@keyframes logline{0%{opacity:0;transform:translateY(6px)}2%{opacity:1;transform:none}80%{opacity:1}86%,100%{opacity:0}}
+.logl{position:absolute;left:0;top:300px;width:700px;font-family:'Geist Mono','Courier New',monospace;display:flex;flex-direction:column;gap:16px}
+.logl-h{margin:0 0 8px;font-size:26px;color:var(--ink)}
+.pulse{animation:blink 1s steps(2) infinite}
+.ll{margin:0;font-size:26px;display:flex;gap:24px;white-space:nowrap;color:var(--gray);opacity:0;animation:logline 12s infinite;animation-delay:calc(var(--n) * 1.2s + .4s)}
+.lk{width:130px;flex:none;color:var(--gray)}
+.lk::before{content:'› '}
+.lk.in .lk,.lk.in{color:var(--ink)}
+.lk.no{color:var(--ink)}
+.ll .lv{color:var(--ink)}
+.ll:has(.wait) .lv,.ll:has(.listen) .lv{color:var(--gray)}
+.ll:has(.no) .lv{text-decoration:line-through;text-decoration-thickness:2px}
+@keyframes logline{0%{opacity:0;transform:translateY(6px)}2%{opacity:1;transform:none}85%{opacity:1}90%,100%{opacity:0}}
 @keyframes blink{50%{opacity:0}}
+/* dots that turn into a question mark */
+.qd{position:relative;display:inline-block;width:.75em;text-align:left}
+.qd span{position:absolute;left:0;top:0}
+.qd .d2{left:.22em}.qd .d3{left:.44em}
+.qd .d1{animation:d1 3.2s infinite}.qd .d2{animation:d2 3.2s infinite}.qd .d3{animation:d3 3.2s infinite}.qd .qm{animation:qm 3.2s infinite}
+@keyframes d1{0%,14%{opacity:0}15%,64%{opacity:1}65%,100%{opacity:0}}
+@keyframes d2{0%,29%{opacity:0}30%,64%{opacity:1}65%,100%{opacity:0}}
+@keyframes d3{0%,44%{opacity:0}45%,64%{opacity:1}65%,100%{opacity:0}}
+@keyframes qm{0%,64%{opacity:0}65%,97%{opacity:1}100%{opacity:0}}
+.qd .d1{position:static}
+.qd{display:inline-grid;width:auto;justify-items:start}
+.qd span,.qd .d1{position:static;grid-area:1/1}
+.qd .d2{margin-left:.22em}.qd .d3{margin-left:.44em}
