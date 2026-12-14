@@ -45,6 +45,19 @@ body>section{transition:transform .2s ease}
 #ctrl button:hover{background:#1C1C21;color:#FCFCFB}
 #count{position:fixed;right:16px;bottom:14px;font:11px 'Geist Mono',monospace;color:#76767E;z-index:11}
 body.full #count{opacity:0}
+/* presenter window */
+body.presenter{background:#1C1C21}
+body.presenter #nav,body.presenter #ctrl,body.presenter #count{display:none}
+body.presenter>section{box-shadow:none;transition:none}
+#pv{position:fixed;inset:0;display:grid;grid-template-columns:58% 42%;grid-template-rows:56px 1fr;pointer-events:none;font-family:'Geist',Arial,sans-serif;color:#FCFCFB}
+#pbar{grid-column:1/3;display:flex;gap:32px;align-items:center;padding:0 24px;font:15px 'Geist Mono',monospace;color:#A3A3AA;border-bottom:1px solid #3A3A40}
+#pcount{color:#FCFCFB}#pleft{color:#E8C27A}#ptimer{margin-left:auto;color:#FCFCFB;font-size:20px;pointer-events:auto;cursor:pointer}
+#pcur{margin:24px}
+#pside{display:flex;flex-direction:column;padding:24px 24px 24px 0;min-height:0}
+.plbl{font:12px 'Geist Mono',monospace;color:#76767E;letter-spacing:.5px;text-transform:uppercase;margin:0 0 8px}
+#pnext{position:relative;width:60%;aspect-ratio:16/9;overflow:hidden;background:#F7F7F5;margin-bottom:24px;flex:none}
+#pnotes{font-size:22px;line-height:1.5;overflow:auto;pointer-events:auto;white-space:pre-wrap;color:#E6E6E2}
+.pend{font:14px 'Geist Mono',monospace;color:#76767E;padding:16px}
 </style>
 CSS
 echo '<style>'; cat project/deck.css; echo '</style></head><body>'
@@ -85,7 +98,33 @@ if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(e.key)){e.preventD
 if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
 if(e.key==='s')togglePin();if(e.key==='w')setMode(!document.body.classList.contains('full'));
 if(e.key==='f')document.documentElement.requestFullscreen();if(e.key==='Escape'){pinned=false;setWide(false)}});
-setMode(localStorage.getItem('deckFull')!=='0');show(i);
+/* presenter mode: P opens a notes window, both windows stay in sync */
+const P=new URLSearchParams(location.search).has('presenter');let peer=P?window.opener:null,applying=false;
+function fragCount(){return groups(S[i]).filter(g=>g[0].classList.contains('visible')).length}
+function after(){if(P)renderP();if(applying||!peer||peer.closed)return;try{peer.postMessage({deck:1,i,f:fragCount()},'*')}catch(e){}}
+const _show=show,_next=next,_prev=prev;
+show=function(n,e){_show(n,e);after()};next=function(){_next();after()};prev=function(){_prev();after()};
+addEventListener('message',e=>{const d=e.data;if(!d||d.deck!==1)return;peer=e.source;if(d.hello){after();return}
+applying=true;_show(d.i);groups(S[i]).slice(0,d.f).forEach(g=>g.forEach(x=>x.classList.add('visible')));applying=false;if(P)renderP()});
+addEventListener('keydown',e=>{if(e.key==='p'&&!P){peer=window.open(location.href.split('#')[0].split('?')[0]+'?presenter#'+(i+1),'deck-presenter','width=1400,height=860')}});
+const t0={v:Date.now()};
+function renderP(){const el=id=>document.getElementById(id);if(!el('pv'))return;
+el('pcount').textContent=(i+1)+' / '+S.length;
+const left=groups(S[i]).length-fragCount();el('pleft').textContent=left?left+' click'+(left>1?'s':'')+' left on this slide':'';
+const a=S[i].querySelector('aside');el('pnotes').textContent=a?a.textContent.trim():'—';
+const j=step(1),box=el('pnext');box.innerHTML='';
+if(j>=0){const c=S[j].cloneNode(true);c.removeAttribute('id');c.classList.remove('cur');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));c.querySelectorAll('.fragment').forEach(x=>x.classList.remove('visible'));
+const k=box.clientWidth/1920;Object.assign(c.style,{position:'absolute',left:0,top:0,width:'1920px',height:'1080px',transform:'scale('+k+')',transformOrigin:'0 0',display:'flex',overflow:'hidden'});box.appendChild(c)}
+else box.innerHTML='<p class="pend">End of the deck</p>'}
+if(P){document.body.classList.add('presenter');document.title='Notes · '+document.title;
+document.body.insertAdjacentHTML('beforeend','<div id="pv"><div id="pbar"><span id="pcount"></span><span id="pleft"></span><span id="ptimer" title="Click to reset">00:00</span></div><div id="pcur"></div><div id="pside"><p class="plbl">Next slide</p><div id="pnext"></div><p class="plbl">Notes</p><div id="pnotes"></div></div></div>');
+fit=function(){const b=document.getElementById('pcur').getBoundingClientRect(),k=Math.min(b.width/1920,b.height/1080);
+S.forEach(s=>s.style.transform=`translate(${b.left+(b.width-1920*k)/2}px,${b.top}px) scale(${k})`)};
+addEventListener('resize',()=>{fit();renderP()});
+document.getElementById('ptimer').onclick=()=>t0.v=Date.now();
+setInterval(()=>{const s=Math.floor((Date.now()-t0.v)/1000);document.getElementById('ptimer').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
+document.body.classList.add('full');fit();_show(i);renderP();if(peer)peer.postMessage({deck:1,hello:1},'*')}
+else{setMode(localStorage.getItem('deckFull')!=='0');_show(i)}
 </script>
 JS
 echo '<script>window.BRAIN='; cat brain.json; echo ';</script><script>'; cat tools/explorer.js; echo '</script>'

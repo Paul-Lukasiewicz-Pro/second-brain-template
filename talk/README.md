@@ -7,6 +7,7 @@ Download `present.html` and open it in a browser (it needs the `project/images/`
 
 - **→ / Space**: next step · **←**: back
 - **F**: fullscreen / windowed · **S**: slides sidebar
+- **P**: presenter window (notes, next slide, timer), synced with the main window both ways
 - Slide 8 (the Second Brain explorer) is interactive: open folders and files.
 - Click the **MCP** badge on slide 5 for the MCP detour; click the screenshots to zoom.
 
