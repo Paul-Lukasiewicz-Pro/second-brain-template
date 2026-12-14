@@ -236,3 +236,4 @@ h1,h2,h3{font-family:'Geist',Arial,sans-serif;margin:0}
 .kv.ex .v{font-size:24px;line-height:1.35;color:var(--ink)}
 .level.on .kv.ex .v{color:var(--white)}
 .level .tag{margin-top:24px}
+.kv.ex .v b{font-weight:500}
