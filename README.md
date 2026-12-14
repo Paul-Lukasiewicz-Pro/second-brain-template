@@ -6,6 +6,26 @@ Folders and plain text files: no tool to install, no lock-in.
 
 > From the talk **“How to build an agentic GTM system”**, ESSEC Hackathon, December 2026.
 
+## Get started: copy, paste, done
+
+Open **Claude Code** (or any coding agent) in an empty folder and paste this prompt:
+
+```text
+Clone https://github.com/Paul-Lukasiewicz-Pro/second-brain-template into a new folder called "second-brain", move into it, read AGENTS.md, and help me set up my Second Brain.
+```
+
+The agent's first question: **“What do you want to automate?”**
+Then it interviews you, fills the files, tells you which tools to plug in, and asks when it doesn't know.
+
+<details>
+<summary>Prefer to do it by hand?</summary>
+
+1. Click **Use this template** (or `git clone` the repo).
+2. Open the folder with your agent: `cd second-brain-template && claude`
+3. Say: *“Read AGENTS.md and help me set up my Second Brain.”*
+
+</details>
+
 ## What's inside
 
 ```
@@ -24,18 +44,6 @@ gtm/                 ← how you sell (pre-structured, the model for any domain)
 <your-domain>/       ← customer-care/, ops/, hiring/… created with your agent
 examples/invoicly/   ← a fully filled example
 ```
-
-## Get started (5 minutes)
-
-1. Click **Use this template** (or clone the repo).
-2. Open the folder with an agent, for example Claude Code:
-   ```
-   cd second-brain-template
-   claude
-   ```
-3. Say: **“Read AGENTS.md and help me build my Second Brain.”**
-   Its first question: **“What do you want to automate?”**
-   Then it interviews you, fills the files, tells you which tools to plug in, and asks when it doesn't know.
 
 ## Then plug in tools
 
