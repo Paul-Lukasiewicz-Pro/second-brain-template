@@ -1,0 +1,17 @@
+<section id="setup" data-transition="fade">
+<p class="eyebrow">/05 — Brick 3 · Agent · Setup</p>
+<h2 class="title rise">You give the intent,<br><span class="gray">the agent does the work</span></h2>
+<div class="prompt rise" style="--i:1"><p class="pr-k">claude</p><p class="pr-t">&gt; I want to test the “agencies” ICP. Propose a campaign.</p></div>
+<div class="levels steps">
+<div class="level first fragment" data-fragment-index="1"><p class="num">01</p><h3>Segment the list</h3>
+<div class="kv"><p class="k">Reads</p><p class="v">icp/agencies.md</p></div></div>
+<div class="level fragment" data-fragment-index="2"><p class="num">02</p><h3>Build the list</h3>
+<div class="kv"><p class="k">Calls</p><p class="v">lemleads_search</p></div></div>
+<div class="level fragment" data-fragment-index="3"><p class="num">03</p><h3>Draft the campaign</h3>
+<div class="kv"><p class="k">Reads</p><p class="v">messaging/ · playbooks/</p></div></div>
+<div class="level on fragment" data-fragment-index="4"><p class="num">04</p><h3>Launch it</h3>
+<div class="kv"><p class="k">Calls</p><p class="v">create_campaign_<wbr>with_sequence</p></div>
+<p class="tag">✓ You validate</p></div>
+</div>
+<aside>Setup. You switch to executive mode: you describe what you want, an intent, not a list of actions. “I want to test the agencies ICP.” The agent proposes the actions, then executes them. One: it segments, reading the ICP file. Two: it builds the list with lemleads_search. Three: it drafts the campaign from our messaging and playbooks. Four: you validate, and it launches with create_campaign_with_sequence.</aside>
+</section>

@@ -1,0 +1,37 @@
+<section id="agents" data-transition="fade">
+<div class="split">
+<div class="split-left">
+<div>
+<p class="eyebrow">/01 — Foundations</p>
+<h2 class="title rise">AI Agents</h2>
+</div>
+<div class="defs">
+<div class="def fragment" data-fragment-index="1"><h3>LLM</h3><p>what the agent thinks and decides</p></div>
+<div class="def fragment" data-fragment-index="2"><h3>Tools</h3><p>what the agent can do</p></div>
+<div class="def fragment" data-fragment-index="3"><h3>Context</h3><p>what the agent knows</p></div>
+</div>
+<p class="statement fragment" data-fragment-index="4" style="--d:2300ms">Improve the context,<br><span class="gray">improve the agent.</span></p>
+</div>
+<div class="ring">
+<p class="ask fragment out" data-fragment-index="1">How does an<br>AI agent work?</p>
+<!-- center 450,380 r300 · LLM 320,20,260,96 · Tools 580,482,260,96 · Context 60,482,260,96 -->
+<svg class="fragment loop" data-fragment-index="4" aria-label="A loop drawn from the LLM: it acts through tools, observes results into its context, reads the context, and decides again." style="position:absolute;left:0;top:0" width="900" height="760" viewBox="0 0 900 760">
+<circle cx="450" cy="380" r="300" fill="none" stroke="#DEDEDA" stroke-width="2"/>
+<path class="draw" d="M 600.0 120.2 A 300 300 0 0 1 745.4 432.1" fill="none" stroke="#1C1C21" stroke-width="2" stroke-dasharray="367" style="--len:367;--d:0ms"/>
+<path class="draw" d="M 642.8 609.8 A 300 300 0 0 1 257.2 609.8" fill="none" stroke="#1C1C21" stroke-width="2" stroke-dasharray="419" style="--len:419;--d:700ms"/>
+<path class="draw" d="M 154.6 432.1 A 300 300 0 0 1 300.0 120.2" fill="none" stroke="#1C1C21" stroke-width="2" stroke-dasharray="367" style="--len:367;--d:1400ms"/>
+<path class="head" d="M 743.7 441.9 L 739.2 426.9 L 753.0 429.4 Z" fill="#1C1C21" style="--d:600ms"/>
+<path class="head" d="M 249.5 603.4 L 264.7 607.0 L 255.7 617.7 Z" fill="#1C1C21" style="--d:1300ms"/>
+<path class="head" d="M 308.7 115.2 L 300.0 128.3 L 293.0 116.1 Z" fill="#1C1C21" style="--d:2000ms"/>
+</svg>
+<div class="node on fragment" data-fragment-index="1" style="left:320px;top:20px"><p>LLM</p></div>
+<div class="node fragment" data-fragment-index="2" style="left:580px;top:482px"><p>Tools</p></div>
+<div class="node fragment" data-fragment-index="3" style="left:60px;top:482px"><p>Context</p></div>
+<p class="arc-label fragment" data-fragment-index="4" style="--d:500ms;left:770px;top:220px;width:120px">act</p>
+<p class="arc-label fragment" data-fragment-index="4" style="--d:1200ms;left:380px;top:690px;width:140px;text-align:center">observe</p>
+<p class="arc-label fragment" data-fragment-index="4" style="--d:1900ms;left:30px;top:220px;width:100px;text-align:right">read</p>
+<p class="ring-center fragment" data-fragment-index="4" style="--d:2100ms">loop<br>until goal</p>
+</div>
+</div>
+<aside>4 clics. 1 : le LLM, le cerveau qui pense et décide. 2 : les Tools, ce que l’agent peut faire. 3 : le Context, ce que l’agent sait. 4 : la boucle. À chaque tour, le modèle lit le contexte, décide quoi faire et quels tools appeler, les appelle, lit les résultats, et reboucle jusqu’à l’objectif. Pour améliorer un agent : un meilleur modèle ou de meilleurs tools demandent d’être technique ; un meilleur contexte, tout le monde peut le faire. Phrase clé : if you want to leverage the power of an AI agent, you must improve the context it’s working with.</aside>
+</section>

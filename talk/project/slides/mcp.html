@@ -1,0 +1,31 @@
+<section id="mcp" data-transition="fade" hidden>
+<p class="eyebrow">/02.3 — Model Context Protocol</p>
+<h2 class="title rise">What is MCP?</h2>
+<p class="back"><a href="https://claude.ai/artifact/3d3N6BvRPtsSdzxPDhz6uY#slide-5" data-goto="architecture">← Back to the system</a></p>
+<div class="mcp-rows">
+<div class="mcp-row rise" style="--i:1">
+<p class="mcp-k">01 — The idea</p>
+<div class="mcp-flow">
+<div class="mcard"><h3>Invoicly</h3><p class="msub">any software</p>
+<div class="chips"><p class="chip">create_invoice</p><p class="chip">update_invoice</p><p class="chip">delete_invoice</p><p class="chip">create_client</p><p class="chip">update_prices</p></div></div>
+<svg class="wire" aria-label="two-way connection" width="120" height="24" viewBox="0 0 120 24"><path d="M10 12 H110 M18 5 L10 12 L18 19 M102 5 L110 12 L102 19" fill="none" stroke="#1C1C21" stroke-width="2"/></svg>
+<div class="mcard ink"><h3>MCP server</h3><p class="msub">the gateway</p></div>
+<svg class="wire" aria-label="two-way connection" width="120" height="24" viewBox="0 0 120 24"><path d="M10 12 H110 M18 5 L10 12 L18 19 M102 5 L110 12 L102 19" fill="none" stroke="#1C1C21" stroke-width="2"/></svg>
+<div class="agents"><div class="agent"><img src="/_blob/6040ae0d78a4c1e45d5ac4eaea450155" alt="Claude logo" style="width:32px;height:32px;object-fit:contain"><p>Claude</p></div><div class="agent"><p>ChatGPT</p></div><div class="agent"><p>Your own agent</p></div></div>
+</div>
+</div>
+<div class="mcp-row rise" style="--i:3">
+<p class="mcp-k">02 — In our system</p>
+<div class="mcp-flow">
+<div class="mcard"><img src="/_blob/e5aba3ebd9a31c8c094ee564e5d79fc2" alt="lemlist" style="width:162px;height:40px;object-fit:contain"><p class="msub">215 tools</p>
+<div class="chips"><p class="chip">lemleads_search</p><p class="chip">create_campaign_with_sequence</p><p class="chip more">+ 213 more</p></div></div>
+<svg class="wire" aria-label="two-way connection" width="120" height="24" viewBox="0 0 120 24"><path d="M10 12 H110 M18 5 L10 12 L18 19 M102 5 L110 12 L102 19" fill="none" stroke="#1C1C21" stroke-width="2"/></svg>
+<div class="mcard ink"><h3>MCP server</h3><p class="msub">app.lemlist.com/mcp</p></div>
+<svg class="wire" aria-label="two-way connection" width="120" height="24" viewBox="0 0 120 24"><path d="M10 12 H110 M18 5 L10 12 L18 19 M102 5 L110 12 L102 19" fill="none" stroke="#1C1C21" stroke-width="2"/></svg>
+<div class="agents"><div class="agent"><img src="/_blob/6040ae0d78a4c1e45d5ac4eaea450155" alt="Claude logo" style="width:32px;height:32px;object-fit:contain"><p>Claude Code</p></div></div>
+</div>
+</div>
+</div>
+<p class="mcp-cap rise" style="--i:5">An MCP server turns a software’s actions into <b>tools</b> any AI agent can call.</p>
+<aside>Slide de détour, ouverte depuis le badge MCP. Exemple : je développe Invoicly, un logiciel de facturation. Mes clients y créent, modifient et suppriment des factures, créent des clients, changent leurs prix. Pour que leurs agents puissent faire ces actions, je crée une passerelle qui expose chaque action comme un tool : c’est un serveur MCP. lemlist a fait exactement ça : 215 tools, dont lemleads_search pour trouver des leads et create_campaign_with_sequence pour lancer une campagne. On le branche à Claude Code en un clic. Retour avec le bouton en haut à droite.</aside>
+</section>

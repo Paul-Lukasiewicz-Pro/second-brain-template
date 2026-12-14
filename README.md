@@ -43,6 +43,7 @@ gtm/                 ← how you sell (pre-structured, the model for any domain)
   campaigns/         ← what you tried, and what you learned
 <your-domain>/       ← customer-care/, ops/, hiring/… created with your agent
 examples/invoicly/   ← a fully filled example
+talk/                ← the slides of the talk (not part of the brain)
 ```
 
 ## Then plug in tools

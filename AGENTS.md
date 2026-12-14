@@ -11,6 +11,8 @@ Follow these instructions in every session.
 2. Open only the files your task needs. Do not read everything.
 3. Look at `examples/invoicly/` when you need to see what a good, filled file looks like.
    Never copy its content into the brain: it's a fictional company.
+4. Ignore `talk/`: it holds the slides of the talk, not part of the brain.
+   When you set up a brain from this template, you can delete it.
 
 ## 2. If the brain is empty: start from what to automate
 If `company/overview.md` still contains `TODO`, your **first question** is:
